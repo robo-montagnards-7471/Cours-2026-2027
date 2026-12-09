@@ -4,9 +4,13 @@
 
 package frc.robot;
 
+import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
+import frc.robot.components.DriveFrame;
+import frc.robot.Controller;
 import frc.robot.data.StickPosition;
 
 /**
@@ -20,7 +24,8 @@ public class Robot extends TimedRobot {
   private String m_autoSelected;
   private final SendableChooser<String> m_chooser = new SendableChooser<>();
 
-  Controller controller;
+  private Controller controller;
+  private DriveFrame drive_frame;
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -31,7 +36,10 @@ public class Robot extends TimedRobot {
     m_chooser.addOption("My Auto", kCustomAuto);
     SmartDashboard.putData("Auto choices", m_chooser);
 
+    CameraServer.startAutomaticCapture();
+
     controller = new Controller();
+    drive_frame = new DriveFrame();
   }
 
   /**
@@ -87,7 +95,9 @@ public class Robot extends TimedRobot {
     StickPosition right_joystick = controller.getRightJoystickPosition();
 
     StickPosition drive_stick = new StickPosition(right_joystick.x(), left_joystick.y());
-    
+    SmartDashboard.putNumber("Drive Stick X", drive_stick.x());
+    SmartDashboard.putNumber("Drive Stick Y", drive_stick.y());
+    drive_frame.singleStickDrive(drive_stick);
   }
 
 

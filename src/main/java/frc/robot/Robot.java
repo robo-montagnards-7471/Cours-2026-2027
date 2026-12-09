@@ -4,11 +4,15 @@
 
 package frc.robot;
 
+import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
+import frc.robot.components.DriveFrame;
 import frc.robot.Controller;
 import frc.robot.data.StickPosition;
+
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
@@ -21,6 +25,8 @@ public class Robot extends TimedRobot {
   private String m_autoSelected;
   private final SendableChooser<String> m_chooser = new SendableChooser<>();
    Controller controller;
+   private final drive_frame;
+   private Controller controller;
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
@@ -30,7 +36,10 @@ public class Robot extends TimedRobot {
     m_chooser.addOption("My Auto", kCustomAuto);
     SmartDashboard.putData("Auto choices", m_chooser);
 
+    CameraServer.startAutomaticCapture();
+
     controller = new Controller();
+    drive_frame = new Driveframe();
   }
 
   /**
@@ -85,6 +94,9 @@ public class Robot extends TimedRobot {
     StickPosition right_joystick = controller.getrightJoystickPosition();
 
     StickPosition drive_stick = new StickPosition(right_joystick.x(), left_joystick.y());
+    SmartDashboard.putNumber(key:"Drive Stick x", drive_stick.x());
+    SmartDashboard.putNumber(key:"Drive Stick y", drive_stick.y());
+    drive_frame.singleStickDrive(drive_stick);
   }
 
   /** This function is called once when the robot is disabled. */
